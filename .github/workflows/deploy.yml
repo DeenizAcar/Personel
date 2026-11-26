@@ -33,7 +33,16 @@ jobs:
       - name: Bağımlılıklar
         run: npm ci
 
+      # Secret yoksa APK atlanır (rastgele anahtarla APK çıkmaz), web sitesi yine yayınlanır.
+      - name: İmza anahtarı var mı?
+        id: ks
+        env:
+          KS: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then echo "var=1" >> "$GITHUB_OUTPUT"; else echo "::warning::DEBUG_KEYSTORE_B64 secret yok, APK atlandı; sadece web yayınlanıyor"; fi
+
       - name: Android projesi oluştur
+        if: steps.ks.outputs.var == '1'
         run: |
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor '#1f4e79' --splashBackgroundColor '#1f4e79' || echo "ikon üretimi atlandı"
@@ -43,12 +52,12 @@ jobs:
           grep -E "versionCode|versionName" android/app/build.gradle
 
       # Her sürüm aynı anahtarla imzalanmalı; yoksa telefondaki uygulama güncellenemez.
-      # Anahtar Gradle'a açıkça verilir; secret yoksa derleme durur (rastgele anahtarla APK çıkmaz).
+      # Anahtar Gradle'a açıkça verilir.
       - name: Sabit imza anahtarı
+        if: steps.ks.outputs.var == '1'
         env:
           KS: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
-          if [ -z "$KS" ]; then echo "DEBUG_KEYSTORE_B64 secret yok"; exit 1; fi
           echo "$KS" | base64 -d > "$RUNNER_TEMP/personel.keystore"
           cat >> android/app/build.gradle <<GRADLE
 
@@ -69,6 +78,7 @@ jobs:
           tail -16 android/app/build.gradle
 
       - name: APK derle
+        if: steps.ks.outputs.var == '1'
         working-directory: android
         run: |
           chmod +x gradlew
@@ -80,8 +90,12 @@ jobs:
         run: |
           mkdir -p site/apk
           cp -r www/* site/
-          cp android/app/build/outputs/apk/debug/app-debug.apk site/apk/Personel.apk
-          cp apk-page/index.html site/apk/index.html
+          if [ -f android/app/build/outputs/apk/debug/app-debug.apk ]; then
+            cp android/app/build/outputs/apk/debug/app-debug.apk site/apk/Personel.apk
+            cp apk-page/index.html site/apk/index.html
+          else
+            echo '<!doctype html><meta charset="utf-8"><title>Personel APK</title><p style="font-family:sans-serif;text-align:center;margin-top:20vh">APK henüz hazır değil. <a href="../">Web sürümünü aç</a></p>' > site/apk/index.html
+          fi
           touch site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
