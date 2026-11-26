@@ -1,0 +1,6 @@
+{
+  "appId": "com.deenizacar.personel",
+  "appName": "Personel",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
