@@ -31,7 +31,7 @@ public class PuantajProvider extends ContentProvider {
     // { paket adı, imza sertifikasının SHA-256 parmak izi }
     private static final String[][] IZINLILER = {
             { "com.deenizacar.minipuantaj2", "875baa2545bb1334b036629c2c528b7a2ceb922f3f1a8658116f5df2d29ae845" },
-            { "com.deenizacar.teslimformu", "4db5cfa222c17a7caa36075d7bbadf88c565e8a84722507234d071ed6d8ababf" },
+            { "com.deenizacar.teslimformu", "44e107214752bf56f3bc7026aaee16eafa93d0ed132f62922373fb7d9f00c52f" },
     };
 
     @Override
