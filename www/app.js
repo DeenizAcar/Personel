@@ -25,18 +25,20 @@
   var gorevler = oku(K_GOREV, []);      // [{id, ad}]  (dizi sırası = kayıt sırası)
   var gSilinen = oku(K_GSILINEN, []);   // [{id, zaman, ad}]
   function kaydetPersonel() { yaz(K_PERSONEL, personel); puantajaPaylas(); }
-  // Android: Mini Puantaj, listeyi PuantajProvider üzerinden okur (Preferences "puantaj_personel").
-  // Web: Mini Puantaj aynı siteden ps_personel'i doğrudan okur.
+  // Android: Mini Puantaj ve Teslim Formu, listeyi PuantajProvider üzerinden okur (Preferences "puantaj_personel").
+  // Web: bu uygulamalar aynı siteden ps_personel'i (ve ps_gorev'i) doğrudan okur.
   function puantajaPaylas() {
     var Pref = plug('Preferences');
     if (!isNative || !Pref) return;
+    var gAd = {};
+    gorevler.forEach(function (g) { gAd[g.id] = g.ad; });
     var liste = personel.map(function (p) {
-      return { id: p.id, ad: p.ad, cinsiyet: p.cinsiyet, puantaj: p.puantaj !== false, pasif: !!p.pasif };
+      return { id: p.id, ad: p.ad, cinsiyet: p.cinsiyet, puantaj: p.puantaj !== false, pasif: !!p.pasif, gorev: gAd[p.gorevId] || '' };
     });
     Pref.set({ key: 'puantaj_personel', value: JSON.stringify(liste) }).catch(function () {});
   }
   function kaydetSilinen() { yaz(K_SILINEN, silinen); }
-  function kaydetGorev() { yaz(K_GOREV, gorevler); }
+  function kaydetGorev() { yaz(K_GOREV, gorevler); puantajaPaylas(); }
   function kaydetGSilinen() { yaz(K_GSILINEN, gSilinen); }
 
   /* ---------- Yardımcılar ---------- */
