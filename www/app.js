@@ -25,7 +25,7 @@
   var gorevler = oku(K_GOREV, []);      // [{id, ad}]  (dizi sırası = kayıt sırası)
   var gSilinen = oku(K_GSILINEN, []);   // [{id, zaman, ad}]
   function kaydetPersonel() { yaz(K_PERSONEL, personel); puantajaPaylas(); }
-  // Android: Mini Puantaj ve Teslim Formu, listeyi PuantajProvider üzerinden okur (Preferences "puantaj_personel").
+  // Android: Mini Puantaj, Teslim Formu ve Sipariş Hazırlama, listeyi PuantajProvider üzerinden okur (Preferences "puantaj_personel").
   // Web: bu uygulamalar aynı siteden ps_personel'i (ve ps_gorev'i) doğrudan okur.
   function puantajaPaylas() {
     var Pref = plug('Preferences');

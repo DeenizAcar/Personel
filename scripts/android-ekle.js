@@ -1,4 +1,4 @@
-// CI'da `npx cap add android` sonrası çalışır: Mini Puantaj ve Teslim Formu ile veri paylaşımı için
+// CI'da `npx cap add android` sonrası çalışır: Mini Puantaj, Teslim Formu ve Sipariş Hazırlama ile veri paylaşımı için
 // PuantajProvider'ı Android projesine ekler.
 const fs = require('fs');
 const path = require('path');
@@ -13,6 +13,7 @@ if (!s.includes('PuantajProvider')) {
   s = s.replace('<application', `<queries>
         <package android:name="com.deenizacar.minipuantaj2" />
         <package android:name="com.deenizacar.teslimformu" />
+        <package android:name="com.deenizacar.siparishazirlama" />
     </queries>
 
     <application`);

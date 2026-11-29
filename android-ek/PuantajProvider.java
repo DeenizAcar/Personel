@@ -18,13 +18,13 @@ import android.os.Process;
 import java.security.MessageDigest;
 
 /**
- * Personel listesini Mini Puantaj ve Teslim Formu uygulamalarıyla paylaşır.
+ * Personel listesini Mini Puantaj, Teslim Formu ve Sipariş Hazırlama uygulamalarıyla paylaşır.
  * Sadece paket adı ve imza sertifikası eşleşen uygulamalar okuyabilir.
  * Veri, uygulamanın JS tarafında Capacitor Preferences ile yazılan
  * "puantaj_personel" anahtarından (SharedPreferences "CapacitorStorage") okunur.
  *
  * content://com.deenizacar.personel.puantaj/personel  ->  tek satır, tek kolon: json   (Mini Puantaj)
- * call("oku")                                         ->  Bundle "veri": json          (Teslim Formu)
+ * call("oku")                                         ->  Bundle "veri": json          (Teslim Formu, Sipariş Hazırlama)
  */
 public class PuantajProvider extends ContentProvider {
 
@@ -32,6 +32,7 @@ public class PuantajProvider extends ContentProvider {
     private static final String[][] IZINLILER = {
             { "com.deenizacar.minipuantaj2", "875baa2545bb1334b036629c2c528b7a2ceb922f3f1a8658116f5df2d29ae845" },
             { "com.deenizacar.teslimformu", "44e107214752bf56f3bc7026aaee16eafa93d0ed132f62922373fb7d9f00c52f" },
+            { "com.deenizacar.siparishazirlama", "4db5cfa222c17a7caa36075d7bbadf88c565e8a84722507234d071ed6d8ababf" },
     };
 
     @Override
